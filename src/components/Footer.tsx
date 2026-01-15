@@ -1,3 +1,4 @@
+import React from 'react';
 import ScrollReveal from './ScrollReveal';
 
 const Footer = () => {
@@ -49,4 +50,6 @@ const Footer = () => {
   );
 };
 
-export default Footer;
+// ⚡ Bolt: Wrapped with React.memo to prevent unnecessary re-renders.
+// This component is static, so it doesn't need to re-render when the parent's state changes.
+export default React.memo(Footer);
