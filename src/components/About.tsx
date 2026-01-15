@@ -1,3 +1,4 @@
+import React from 'react';
 import { Smile, Building2, ChevronRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
@@ -95,4 +96,6 @@ const About = () => {
   );
 };
 
-export default About;
+// ⚡ Bolt: Wrapped with React.memo to prevent unnecessary re-renders.
+// This component is static, so it doesn't need to re-render when the parent's state changes.
+export default React.memo(About);
