@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Plus, Trees, Dumbbell, Shield, Waves, Car, Wifi, Coffee, Heart } from 'lucide-react';
 import PropertyModal, { PropertyDetails } from './PropertyModal';
 import ScrollReveal from './ScrollReveal';
@@ -150,7 +150,8 @@ const projects: PropertyDetails[] = [
   },
 ];
 
-const Projects = () => {
+// ⚡ Bolt: Wrapped with React.memo to prevent unnecessary re-renders from parent state changes.
+const Projects = React.memo(() => {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
   const [selectedProperty, setSelectedProperty] = useState<PropertyDetails | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -261,6 +262,6 @@ const Projects = () => {
       />
     </>
   );
-};
+});
 
 export default Projects;

@@ -1,6 +1,8 @@
+import React from 'react';
 import ScrollReveal from './ScrollReveal';
 
-const Footer = () => {
+// ⚡ Bolt: Wrapped with React.memo to prevent unnecessary re-renders from parent state changes.
+const Footer = React.memo(() => {
   const footerLinks = [
     { name: 'Site Map', href: '#' },
     { name: 'Terms of Service', href: '#' },
@@ -47,6 +49,6 @@ const Footer = () => {
       </div>
     </footer>
   );
-};
+});
 
 export default Footer;

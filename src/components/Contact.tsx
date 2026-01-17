@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Phone, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import ScrollReveal from './ScrollReveal';
 
-const Contact = () => {
+// ⚡ Bolt: Wrapped with React.memo to prevent unnecessary re-renders from parent state changes.
+const Contact = React.memo(() => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
@@ -158,6 +159,6 @@ const Contact = () => {
       </div>
     </section>
   );
-};
+});
 
 export default Contact;
