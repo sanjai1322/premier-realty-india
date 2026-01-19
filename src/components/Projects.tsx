@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { Plus, Trees, Dumbbell, Shield, Waves, Car, Wifi, Coffee, Heart } from 'lucide-react';
 import PropertyModal, { PropertyDetails } from './PropertyModal';
 import ScrollReveal from './ScrollReveal';
@@ -150,7 +150,11 @@ const projects: PropertyDetails[] = [
   },
 ];
 
-const Projects = () => {
+// This component is wrapped in React.memo to prevent unnecessary re-renders.
+// Although it manages its own state, it's a static part of the main page
+// layout. Memoization prevents it from re-rendering due to state changes
+// in parent components (e.g., the booking modal).
+const Projects = memo(() => {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
   const [selectedProperty, setSelectedProperty] = useState<PropertyDetails | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);

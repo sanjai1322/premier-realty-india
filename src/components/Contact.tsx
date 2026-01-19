@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { Phone, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import ScrollReveal from './ScrollReveal';
 
-const Contact = () => {
+// This component is wrapped in React.memo to prevent unnecessary re-renders.
+// It manages its own form state but is otherwise static within the main page
+// layout. Memoization avoids re-renders caused by parent state changes (e.g.,
+// modal visibility).
+const Contact = memo(() => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: '',

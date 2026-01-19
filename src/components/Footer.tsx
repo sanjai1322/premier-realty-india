@@ -1,6 +1,10 @@
+import { memo } from 'react';
 import ScrollReveal from './ScrollReveal';
 
-const Footer = () => {
+// This component is wrapped in React.memo to prevent unnecessary re-renders.
+// As a static component in the main page layout, its re-rendering is controlled
+// to avoid performance overhead from parent state changes (e.g., modal visibility).
+const Footer = memo(() => {
   const footerLinks = [
     { name: 'Site Map', href: '#' },
     { name: 'Terms of Service', href: '#' },
