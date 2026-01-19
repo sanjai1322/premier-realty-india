@@ -1,7 +1,11 @@
+import { memo } from 'react';
 import { Smile, Building2, ChevronRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
-const About = () => {
+// This component is wrapped in React.memo to prevent unnecessary re-renders.
+// As a static component in the main page layout, its re-rendering is controlled
+// to avoid performance overhead from parent state changes (e.g., modal visibility).
+const About = memo(() => {
   const stats = [
     { icon: Smile, value: '2500+', label: 'Happy Families' },
     { icon: Building2, value: '18', label: 'Projects Delivered' },
