@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, memo } from 'react';
 import { Menu, X, Grid3X3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -100,4 +100,7 @@ const Header = ({ onBookNow }: HeaderProps) => {
   );
 };
 
-export default Header;
+// ⚡ Bolt: Wrapped with memo to prevent re-renders caused by parent state changes.
+// The `onBookNow` prop is memoized with useCallback in the parent,
+// ensuring this component only re-renders when its own state changes.
+export default memo(Header);
