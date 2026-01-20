@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { MapPin, Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -94,4 +95,7 @@ const Hero = ({ onBookNow }: HeroProps) => {
   );
 };
 
-export default Hero;
+// ⚡ Bolt: Wrapped with memo to prevent re-renders caused by parent state changes.
+// The `onBookNow` prop is memoized with useCallback in the parent,
+// ensuring this component only re-renders when its own state changes.
+export default memo(Hero);
