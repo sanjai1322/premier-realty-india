@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
@@ -10,8 +10,10 @@ import BookingModal from '@/components/BookingModal';
 const Index = () => {
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
 
-  const openBookingModal = () => setIsBookingModalOpen(true);
-  const closeBookingModal = () => setIsBookingModalOpen(false);
+  // ⚡ Bolt: Memoize modal handlers with useCallback to prevent unnecessary re-renders in child components.
+  // This ensures that the function references remain stable across re-renders of the Index component.
+  const openBookingModal = useCallback(() => setIsBookingModalOpen(true), []);
+  const closeBookingModal = useCallback(() => setIsBookingModalOpen(false), []);
 
   return (
     <main className="bg-background min-h-screen">
