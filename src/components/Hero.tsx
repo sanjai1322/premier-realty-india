@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { MapPin, Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -94,4 +95,6 @@ const Hero = ({ onBookNow }: HeroProps) => {
   );
 };
 
-export default Hero;
+// ⚡ Bolt: Wrap Hero with React.memo to prevent re-renders when props (`onBookNow`) are stable.
+// This optimization is effective because the parent component (`Index.tsx`) uses `useCallback` for the passed function.
+export default memo(Hero);
