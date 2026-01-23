@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { memo, useState, useEffect } from 'react';
 import { Menu, X, Grid3X3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -100,4 +100,5 @@ const Header = ({ onBookNow }: HeaderProps) => {
   );
 };
 
-export default Header;
+// Memoized component to prevent re-renders when props (`onBookNow`) are stable.
+export default memo(Header);
