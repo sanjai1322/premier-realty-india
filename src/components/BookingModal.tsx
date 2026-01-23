@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { X, Calendar, MapPin, Phone, Mail, User, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -170,4 +170,5 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
     );
 };
 
-export default BookingModal;
+// Memoized component to prevent re-renders when props (`isOpen`, `onClose`) are stable.
+export default memo(BookingModal);
