@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { MapPin, Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -94,4 +95,5 @@ const Hero = ({ onBookNow }: HeroProps) => {
   );
 };
 
-export default Hero;
+// ⚡ Bolt: Memoize Hero to prevent re-renders when props are stable.
+export default memo(Hero);
