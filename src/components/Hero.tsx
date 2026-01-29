@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { MapPin, Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -5,7 +6,7 @@ interface HeroProps {
   onBookNow?: () => void;
 }
 
-const Hero = ({ onBookNow }: HeroProps) => {
+const HeroComponent = ({ onBookNow }: HeroProps) => {
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -94,4 +95,5 @@ const Hero = ({ onBookNow }: HeroProps) => {
   );
 };
 
+const Hero = memo(HeroComponent);
 export default Hero;

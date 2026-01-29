@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, memo } from 'react';
 import { Menu, X, Grid3X3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -6,7 +6,7 @@ interface HeaderProps {
   onBookNow?: () => void;
 }
 
-const Header = ({ onBookNow }: HeaderProps) => {
+const HeaderComponent = ({ onBookNow }: HeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -100,4 +100,5 @@ const Header = ({ onBookNow }: HeaderProps) => {
   );
 };
 
+const Header = memo(HeaderComponent);
 export default Header;
