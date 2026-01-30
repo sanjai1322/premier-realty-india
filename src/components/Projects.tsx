@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { Plus, Trees, Dumbbell, Shield, Waves, Car, Wifi, Coffee, Heart } from 'lucide-react';
 import PropertyModal, { PropertyDetails } from './PropertyModal';
 import ScrollReveal from './ScrollReveal';
@@ -150,7 +150,8 @@ const projects: PropertyDetails[] = [
   },
 ];
 
-const Projects = () => {
+// Memoize Projects as it has no props and doesn't need to re-render when parent state changes
+const Projects = memo(() => {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
   const [selectedProperty, setSelectedProperty] = useState<PropertyDetails | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -203,6 +204,7 @@ const Projects = () => {
                       alt={project.title}
                       className={`w-full h-full object-cover transition-all duration-700 ${hoveredId === project.id ? 'scale-110' : 'scale-100'
                         }`}
+                      loading="lazy"
                     />
                   </div>
 
@@ -261,6 +263,8 @@ const Projects = () => {
       />
     </>
   );
-};
+});
+
+Projects.displayName = 'Projects';
 
 export default Projects;
