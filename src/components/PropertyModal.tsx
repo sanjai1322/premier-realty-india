@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { X, ChevronLeft, ChevronRight, MapPin, Bed, Bath, Maximize, Car, Trees, Dumbbell, Shield, Waves } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -27,7 +27,8 @@ interface PropertyModalProps {
   onClose: () => void;
 }
 
-const PropertyModal = ({ property, isOpen, onClose }: PropertyModalProps) => {
+// Memoize PropertyModal to avoid re-renders when parent (Projects) re-renders due to hover state
+const PropertyModal = memo(({ property, isOpen, onClose }: PropertyModalProps) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<'gallery' | 'floorplan'>('gallery');
 
@@ -92,6 +93,7 @@ const PropertyModal = ({ property, isOpen, onClose }: PropertyModalProps) => {
                     src={property.images[currentImageIndex]}
                     alt={`${property.title} - Image ${currentImageIndex + 1}`}
                     className="w-full h-full object-cover transition-opacity duration-500"
+                    loading="lazy"
                   />
 
                   {/* Navigation Arrows */}
@@ -127,6 +129,7 @@ const PropertyModal = ({ property, isOpen, onClose }: PropertyModalProps) => {
                   src={property.floorPlan}
                   alt={`${property.title} - Floor Plan`}
                   className="w-full h-full object-contain bg-charcoal-dark p-8"
+                  loading="lazy"
                 />
               )}
             </div>
@@ -241,6 +244,8 @@ const PropertyModal = ({ property, isOpen, onClose }: PropertyModalProps) => {
       </div>
     </div>
   );
-};
+});
+
+PropertyModal.displayName = 'PropertyModal';
 
 export default PropertyModal;

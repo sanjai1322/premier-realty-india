@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { Phone, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import ScrollReveal from './ScrollReveal';
 
-const Contact = () => {
+// Memoize Contact as it has no props and doesn't need to re-render when parent state changes
+const Contact = memo(() => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
@@ -158,6 +159,8 @@ const Contact = () => {
       </div>
     </section>
   );
-};
+});
+
+Contact.displayName = 'Contact';
 
 export default Contact;
