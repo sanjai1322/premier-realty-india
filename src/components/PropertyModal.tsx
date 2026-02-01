@@ -91,6 +91,8 @@ const PropertyModal = ({ property, isOpen, onClose }: PropertyModalProps) => {
                   <img
                     src={property.images[currentImageIndex]}
                     alt={`${property.title} - Image ${currentImageIndex + 1}`}
+                    /* ⚡ BOLT: Lazy loading modal images ensures bandwidth is only used when the user explicitly engages with a property. */
+                    loading="lazy"
                     className="w-full h-full object-cover transition-opacity duration-500"
                   />
 
@@ -126,6 +128,8 @@ const PropertyModal = ({ property, isOpen, onClose }: PropertyModalProps) => {
                 <img
                   src={property.floorPlan}
                   alt={`${property.title} - Floor Plan`}
+                  /* ⚡ BOLT: Floor plans are secondary content; lazy loading prevents them from blocking primary image assets. */
+                  loading="lazy"
                   className="w-full h-full object-contain bg-charcoal-dark p-8"
                 />
               )}

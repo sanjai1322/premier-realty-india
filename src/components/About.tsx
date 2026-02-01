@@ -53,6 +53,8 @@ const About = () => {
                 <img
                   src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2070&auto=format&fit=crop"
                   alt="Luxury cityscape at night"
+                  /* ⚡ BOLT: Native lazy loading reduces initial page weight and improves LCP/FCP by deferring off-screen images. */
+                  loading="lazy"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                 />
               </div>
