@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { X, Calendar, MapPin, Phone, Mail, User, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -24,7 +24,8 @@ interface BookingModalProps {
     onClose: () => void;
 }
 
-const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
+// ⚡ BOLT: Memoize component to prevent unnecessary re-renders when parent state changes
+const BookingModal = memo(({ isOpen, onClose }: BookingModalProps) => {
     const { toast } = useToast();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [formData, setFormData] = useState({
@@ -168,6 +169,6 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
             </DialogContent>
         </Dialog>
     );
-};
+});
 
 export default BookingModal;

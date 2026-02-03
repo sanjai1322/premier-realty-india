@@ -1,0 +1,3 @@
+## 2025-05-15 - [Component Memoization and Callback Stability]
+**Learning:** In a stateful parent component like `Index.tsx`, toggling a modal state causes the entire component tree to re-render. Large child components (Hero, About, Projects, etc.) that don't depend on that state should be wrapped in `React.memo`. Furthermore, any callbacks passed as props to these memoized components must be wrapped in `useCallback` to maintain stable references and prevent `React.memo` from being bypassed.
+**Action:** Always check for high-level state changes that trigger deep tree re-renders. Use `React.memo` for static or independent sections and `useCallback` for their props.
