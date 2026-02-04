@@ -50,9 +50,11 @@ const About = () => {
           <ScrollReveal animation="fade-left" delay={150}>
             <div className="relative">
               <div className="aspect-[4/3] rounded-lg overflow-hidden">
+                {/* ⚡ BOLT: Defer loading of below-the-fold content to improve initial page load speed */}
                 <img
                   src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2070&auto=format&fit=crop"
                   alt="Luxury cityscape at night"
+                  loading="lazy"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                 />
               </div>
