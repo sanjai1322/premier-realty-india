@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, memo } from 'react';
 import { Menu, X, Grid3X3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -6,7 +6,9 @@ interface HeaderProps {
   onBookNow?: () => void;
 }
 
-const Header = ({ onBookNow }: HeaderProps) => {
+// ⚡ BOLT: Memoize Header to prevent unnecessary re-renders when the parent (Index) re-renders.
+// Since onBookNow is now a stable callback from Index, this component will only re-render if it actually needs to.
+const Header = memo(({ onBookNow }: HeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -98,6 +100,6 @@ const Header = ({ onBookNow }: HeaderProps) => {
       </div>
     </header>
   );
-};
+});
 
 export default Header;

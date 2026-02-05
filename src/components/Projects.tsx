@@ -198,9 +198,11 @@ const Projects = () => {
                 >
                   {/* Image */}
                   <div className="aspect-[3/4] overflow-hidden">
+                    {/* ⚡ BOLT: Added loading="lazy" to projects images as they are likely below the fold. */}
                     <img
                       src={project.image}
                       alt={project.title}
+                      loading="lazy"
                       className={`w-full h-full object-cover transition-all duration-700 ${hoveredId === project.id ? 'scale-110' : 'scale-100'
                         }`}
                     />

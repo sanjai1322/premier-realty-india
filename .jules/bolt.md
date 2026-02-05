@@ -1,0 +1,3 @@
+## 2025-05-15 - [Targeted Memoization and Lockfile Safety]
+**Learning:** Broadly applying `React.memo` can be rejected as excessive. It's better to target components receiving unstable props (like callbacks) and combine them with `useCallback` in the parent. Also, running `npm install` in some environments may cause massive changes to `package-lock.json` which must be reverted before submission.
+**Action:** Use `useCallback` for functions passed as props and only memoize the receiving components to maximize impact with minimal code changes. Always revert `package-lock.json` unless dependency changes were intended.

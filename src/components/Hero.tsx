@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { MapPin, Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -5,7 +6,9 @@ interface HeroProps {
   onBookNow?: () => void;
 }
 
-const Hero = ({ onBookNow }: HeroProps) => {
+// ⚡ BOLT: Memoize Hero to prevent unnecessary re-renders when the parent (Index) re-renders.
+// Since onBookNow is now a stable callback from Index, this component will only re-render if it actually needs to.
+const Hero = memo(({ onBookNow }: HeroProps) => {
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -92,6 +95,6 @@ const Hero = ({ onBookNow }: HeroProps) => {
       </div>
     </section>
   );
-};
+});
 
 export default Hero;

@@ -88,9 +88,11 @@ const PropertyModal = ({ property, isOpen, onClose }: PropertyModalProps) => {
             <div className="aspect-[4/3] lg:aspect-auto lg:h-full relative overflow-hidden">
               {activeTab === 'gallery' ? (
                 <>
+                  {/* ⚡ BOLT: Added loading="lazy" to modal images to defer loading until the modal is opened. */}
                   <img
                     src={property.images[currentImageIndex]}
                     alt={`${property.title} - Image ${currentImageIndex + 1}`}
+                    loading="lazy"
                     className="w-full h-full object-cover transition-opacity duration-500"
                   />
 
@@ -126,6 +128,7 @@ const PropertyModal = ({ property, isOpen, onClose }: PropertyModalProps) => {
                 <img
                   src={property.floorPlan}
                   alt={`${property.title} - Floor Plan`}
+                  loading="lazy"
                   className="w-full h-full object-contain bg-charcoal-dark p-8"
                 />
               )}
