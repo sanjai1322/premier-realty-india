@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
@@ -10,8 +10,10 @@ import BookingModal from '@/components/BookingModal';
 const Index = () => {
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
 
-  const openBookingModal = () => setIsBookingModalOpen(true);
-  const closeBookingModal = () => setIsBookingModalOpen(false);
+  // ⚡ BOLT: Memoize callback functions to prevent unnecessary re-renders of child components
+  // that receive these functions as props. This is crucial when the parent state changes.
+  const openBookingModal = useCallback(() => setIsBookingModalOpen(true), []);
+  const closeBookingModal = useCallback(() => setIsBookingModalOpen(false), []);
 
   return (
     <main className="bg-background min-h-screen">

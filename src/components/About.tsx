@@ -53,8 +53,10 @@ const About = () => {
                 <img
                   src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2070&auto=format&fit=crop"
                   alt="Luxury cityscape at night"
+                  loading="lazy"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                 />
+                {/* ⚡ BOLT: Added loading="lazy" to improve initial page load performance by deferring off-screen image loading. */}
               </div>
               <div className="absolute -bottom-6 -left-6 w-32 h-32 border-2 border-primary/30 rounded-lg -z-10" />
             </div>
